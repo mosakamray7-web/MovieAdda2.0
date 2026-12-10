@@ -25,10 +25,6 @@ jobs:
           test -f /tmp/movieadda-source/app/build.gradle.kts
           find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
           find /tmp/movieadda-source -mindepth 1 -maxdepth 1 ! -name .github -exec cp -a {} . \;
-          if [ -d /tmp/movieadda-source/.github ]; then
-            mkdir -p .github
-            find /tmp/movieadda-source/.github -mindepth 1 ! -path '/tmp/movieadda-source/.github/workflows*' -exec cp -a --parents {} . \;
-          fi
           rm -f MovieAdda-Rebranded.zip
 
       - name: Commit extracted source
